@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 // import { authStart, authFailure, authSuccess } from "@/Features/Auth/UserSlice";
 import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { signin } from "@/Features/Auth/UserSlice";
+import { signin } from "../../Features/Auth/UserSlice";
 const Signin = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -35,14 +35,14 @@ const Signin = () => {
 
   // redirect after login
   if (isAuthenticated) {
-    navigate("/app/myspace/dashboard");
+    navigate("/app"); 
   }
 
   const togglePassword = () => setShowPassword((s) => !s);
 
   return (
     <>
-      <div className="h-[100svh] w-full bg-black">
+      <div className="h-svh w-full bg-black">
         {/* <div className="h-[100svh] w-full bg-gradient-to-b from-black to-[#1E1E1F] absolute ">
           <Squares
             speed={0.2}
@@ -53,8 +53,8 @@ const Signin = () => {
           />
         </div> */}
         {/* <Header /> */}
-        <div className="h-[100svh] w-full absolute flex justify-center items-center">
-          <div className="md:w-[500px] sm:max-w-2xl rounded-2xl  backdrop-blur-sm border-[#1F1F1F] border-2 shadow-2xl p-10 sm:p-12 text-white">
+        <div className="h-svh w-full absolute flex justify-center items-center">
+          <div className="md:w-125 sm:max-w-2xl rounded-2xl  backdrop-blur-sm border-[#1F1F1F] border-2 shadow-2xl p-10 sm:p-12 text-white">
             {/* Header */}
             <form action="" onSubmit={handleSignin}>
               <div className="text-center mb-8">

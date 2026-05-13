@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-// import api from "../../api/axios";
+import api from "../../api/axios";
 
 export const auth = createAsyncThunk();
 export const signup = createAsyncThunk(
@@ -7,6 +7,7 @@ export const signup = createAsyncThunk(
   async (formData, { rejectWithValue }) => {
     try {
       console.log(formData);
+      console.log("calling...");
       const res = await api.post("/auth/register", formData);
       return res.data;
     } catch (err) {
